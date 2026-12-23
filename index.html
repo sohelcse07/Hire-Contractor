@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12305c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>কন্ট্রাক্টর ইন্টারভিউ খাতা</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12305c;--line:#cdd7e6;--tint:#eef3fa;--hi:#f2b705}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans Bengali',sans-serif;color:#1c2533;background:#fff;line-height:1.6}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--hi);padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+h1{font-size:1.25rem;margin:0}
+main{max-width:860px;margin:auto;padding:16px}
+button,input,select,textarea{font:inherit}
+button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:7px 14px;cursor:pointer}
+button.p,button.on{background:var(--navy);color:#fff}
+header button{border-color:#fff}
+button.d{border-color:#b3261e;color:#b3261e}
+:focus-visible{outline:3px solid var(--hi)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff}
+fieldset{border:1px solid var(--line);border-top:4px solid var(--navy);margin:0 0 18px;padding:12px;min-width:0}
+legend{font-weight:700;color:var(--navy);padding:0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.f>span{display:block;font-weight:600;margin-bottom:3px}
+.o{display:flex;flex-wrap:wrap;gap:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;background:var(--tint);padding:8px;margin-bottom:8px;border-radius:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stats{display:flex;gap:24px;background:var(--tint);padding:12px 16px;margin-bottom:12px}
+.stats b{font-size:1.6rem;color:var(--navy);display:block}
+.item{border-bottom:1px solid var(--line);padding:10px 0}
+.hide{display:none}
+#report h2{text-align:center;color:var(--navy);border-bottom:3px solid var(--navy)}
+#report h3{background:var(--tint);color:var(--navy);padding:4px 8px;margin:14px 0 4px;font-size:1rem;break-after:avoid}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}
+tr{break-inside:avoid}
+.kv th{width:42%}
+.sign{display:flex;justify-content:space-between;margin-top:60px;break-inside:avoid}
+.sign span{border-top:1px solid #000;padding:0 20px}
+@page{size:A4;margin:15mm}
+@media print{header,.noprint,main>:not(#report){display:none!important}main{max-width:none;padding:0}body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+body{background:#eef2f8}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#0c2247,#1c4a8a);box-shadow:0 2px 10px #0c224755}
+fieldset,#list .item,.stats,#report{background:#fff;border-radius:12px;box-shadow:0 2px 10px #12305c14}
+fieldset{border:0;padding:0 16px 16px}
+legend{float:left;width:calc(100% + 32px);margin:0 -16px 14px;padding:8px 16px;background:var(--navy);color:#fff;border-radius:12px 12px 0 0}
+legend+div{clear:both}
+input,select,textarea{padding:10px 12px;border-radius:8px}
+button{border-radius:8px;font-weight:600}
+.o button{min-width:90px}
+.o button.on::before{content:'✓ '}
+.row{align-items:end;grid-template-columns:1fr auto auto}
+.row .x{width:40px;height:40px;padding:0;font-size:1.5rem;line-height:1}
+@media(max-width:520px){.row{grid-template-columns:1fr auto}.row>:first-child{grid-column:1/-1}}
+#form>.bar{position:sticky;bottom:0;background:#fff;padding:10px;border-radius:10px;box-shadow:0 -2px 10px #12305c22}
+#form>.bar .p{flex:1}
+#list .item{border:0;border-left:5px solid var(--hi);padding:12px;margin:10px 0}
+.stats{flex-wrap:wrap}
+#report{padding:14px}
+#report h2{margin:0 0 8px;font-size:1.3rem}
+#report h3{margin:0 0 2px;background:var(--navy);color:#fff;font-size:.95rem}
+.sec{break-inside:avoid;margin-bottom:8px}
+#report th,#report td{padding:2px 6px;line-height:1.4}
+.cols{columns:2;column-gap:14px}
+@media(max-width:600px){#report:not(.fit) .cols{columns:1}}
+#report.fit{width:186mm;padding:0;font-size:9.5pt;box-shadow:none}
+.fit .sign{margin-top:36px}.fit .noprint{display:none}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff}#report{box-shadow:none}.cols{columns:2!important}}
+.cols{columns:auto!important}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.kg>div{background:#fff;padding:3px 8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.kg b{display:block;font-size:.82em;color:#51607a;line-height:1.4}
+.kg>div:last-child:nth-child(3n+1){grid-column:span 3}
+.kg>div:last-child:nth-child(3n+2){grid-column:span 2}
+@media screen and (max-width:600px){#report:not(.fit) .kg{grid-template-columns:1fr 1fr}#report:not(.fit) .kg>div:last-child{grid-column:auto}#report:not(.fit) .kg>div:last-child:nth-child(odd){grid-column:span 2}}
+#report h3{padding:2px 8px;margin:0}.sec{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><h1>কন্ট্রাক্টর ইন্টারভিউ খাতা</h1><div class="o"><button id="bHome">ড্যাশবোর্ড</button><button id="bNew">+ নতুন ইন্টারভিউ</button></div></header>
+<main>
+<section id="home">
+ <div class="stats" id="stats"></div>
+ <input id="q" type="search" placeholder="নাম, মোবাইল বা ঠিকানা দিয়ে খুঁজুন">
+ <div id="list"></div>
+ <div class="bar"><button id="bExp">ব্যাকআপ ডাউনলোড</button><button id="bImp">ব্যাকআপ ফিরিয়ে আনুন</button><input type="file" id="file" accept=".json" class="hide"></div>
+</section>
+<form id="form" class="hide" novalidate></form>
+<section id="report" class="hide"></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const YN='হ্যাঁ|না',AN='আছে|নেই',SIDE='মালিকপক্ষ|কন্ট্রাক্টরপক্ষ',LO='স্থানীয়|বাইরের';
+// [key, label, type, options, showIf[key,value]]
+const S=[
+['সাধারণ পরিচিতি',[['name','কন্ট্রাক্টরের নাম *'],['phone','মোবাইল নম্বর','tel']]],
+['কন্ট্রাক্টরের অবস্থান',[['ctype','কন্ট্রাক্টর স্থানীয় নাকি বাইরের?','r',LO],['caddr','ঠিকানা']]],
+['কাজের অভিজ্ঞতা',[['myears','মিস্ত্রি হিসেবে অভিজ্ঞতা (বছর)','number'],['cyears','কন্ট্রাক্টর হিসেবে অভিজ্ঞতা (বছর)','number'],['done','সম্পন্ন ভবনের সংখ্যা','number'],['floors','সর্বোচ্চ কত তলার কাজ করেছেন?','number'],['refs','আগের কাজের রেফারেন্স ও মোবাইল নম্বর','a'],['running','বর্তমানে চলমান কাজ আছে কি?','r',YN],['runInfo','চলমান কাজ কোথায়?','a',,['running','হ্যাঁ']]]],
+['জনবল (শ্রমিক)',[['wtype','শ্রমিক স্থানীয় নাকি বাইরের?','r',LO],['wfrom','বাইরের কোন জেলা বা জায়গা থেকে আসে?','text',,['wtype','বাইরের']]]],
+['যন্ত্রপাতি',[['eq0','মিক্সার মেশিন আছে কি?','r',YN],['eq1','শাটারিং প্লেট / তক্তা আছে কি?','r',YN],['eq2','খুঁটি / প্রপস আছে কি?','r',YN],['eq3','মাচা (স্ক্যাফোল্ডিং) আছে কি?','r',YN],['eq4','রড কাটার মেশিন আছে কি?','r',YN],['eq5','রড বেন্ডিং সরঞ্জাম আছে কি?','r',YN],['eq6','মালামাল তোলার লিফট / হয়েস্ট আছে কি?','r',YN],['eq7','পানির পাম্প আছে কি?','r',YN],['eq8','লেভেল মেশিন / ওয়াটার লেভেল আছে কি?','r',YN],['eq9','কাটিং / গ্রাইন্ডিং মেশিন আছে কি?','r',YN],['eq10','ড্রিল মেশিন আছে কি?','r',YN],['eq11','ট্রলি / ঠেলাগাড়ি আছে কি?','r',YN],['equip','অন্য যন্ত্রপাতি থাকলে লিখুন','rows',[['যন্ত্রপাতির নাম'],['আছে কি?',YN]]]]],
+['কারিগরি জ্ঞান ও কাজের মান',[['bnbc','BNBC সম্পর্কে ধারণা আছে কি?','r',YN],['draw','ড্রয়িং পড়ে কাজ করতে পারেন কি?','r',YN],['cover','ক্লিয়ার কভার ব্লক আছে কি?','r',YN],['vib','ঢালাইয়ের ভাইব্রেটর আছে কি?','r',YN]]],
+['নিরাপত্তা',[['ppe','শ্রমিকদের হেলমেট ও সেফটি বেল্ট দেন কি?','r',YN],['aid','সাইটে প্রাথমিক চিকিৎসার ব্যবস্থা আছে কি?','r',AN],['acc','দুর্ঘটনার ক্ষতিপূরণের দায় কার?','r',SIDE],['accNote','মন্তব্য (দুর্ঘটনার ক্ষতিপূরণ)','a']]],
+['আর্থিক ও চুক্তির শর্ত',[['pay','বিল পরিশোধের পদ্ধতি','s','সাপ্তাহিক|মাসিক|কাজের ধাপ অনুযায়ী'],['adv','অগ্রিম প্রয়োজন কি?','r',YN],['advAmt','অগ্রিমের পরিমাণ (টাকা)','number',,['adv','হ্যাঁ']],['ret','জামানত হিসেবে বিলের অংশ রাখতে রাজি?','r',YN],['retPct','জামানতের হার (%)','number',,['ret','হ্যাঁ']],['deed','লিখিত চুক্তিতে রাজি?','r',YN],['time','কাজ শেষ করতে প্রস্তাবিত সময়'],['waste','অতিরিক্ত মালামাল অপচয়ের দায় নেবেন?','r',YN]]],
+['মূল্যায়ন ও মন্তব্য',[['rate','সার্বিক রেটিং','s','খুব ভালো|ভালো|মোটামুটি|দুর্বল'],['dec','সিদ্ধান্ত','r','নির্বাচিত|অপেক্ষমাণ|বাতিল'],['note','মন্তব্য','a'],['date','ইন্টারভিউয়ের তারিখ','date'],['by','ইন্টারভিউ গ্রহণকারী']]]];
+const $=id=>document.getElementById(id),KEY='contractors_v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bn=n=>Number(n).toLocaleString('bn-BD');
+let data=[],editId=null,dirty=false,ok=true;
+try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){ok=false;alert('সংরক্ষিত তথ্য পড়া যায়নি। এই ব্রাউজারে সেভ বন্ধ থাকবে।')}
+function store(list){if(!ok){alert('সেভ করা যাচ্ছে না।');return false}try{localStorage.setItem(KEY,JSON.stringify(list));data=list;return true}catch(e){alert('সেভ করা যায়নি। ব্রাউজারের জায়গা পরীক্ষা করুন।');return false}}
+function show(v){['home','form','report'].forEach(x=>$(x).classList.toggle('hide',x!==v));document.title='কন্ট্রাক্টর ইন্টারভিউ খাতা';scrollTo(0,0)}
+const leave=()=>!dirty||confirm('সেভ না করা তথ্য মুছে যাবে। চলে যাবেন?');
+const opts=(o,v)=>'<option value="">বাছাই করুন</option>'+o.split('|').map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const radios=(k,o,v='')=>`<div class="o" data-r="${k}">${o.split('|').map(x=>`<button type="button" class="${x===v?'on':''}" aria-pressed="${x===v}">${x}</button>`).join('')}</div><input type="hidden" name="${k}" value="${esc(v)}">`;
+function addRow(k,cols,v=[]){const d=document.createElement('div');d.className='row';
+ d.innerHTML=cols.map(([l,t],i)=>t===YN?`<div>${l}${radios('x',t,v[i])}</div>`:t&&t.includes('|')?`<label>${l}<select>${opts(t,v[i])}</select></label>`:`<label>${l}<input type="${t||'text'}" min="0" value="${esc(v[i])}"></label>`).join('')+'<button type="button" class="d x" aria-label="সারিটি সরান" title="সরান">×</button>';
+ d.querySelector('.x').onclick=()=>{d.remove();dirty=true};$('r_'+k).append(d)}
+function openForm(r){editId=r?r.id:null;const v=r?r.v:{};
+ $('form').innerHTML=S.map(([t,fs],i)=>`<fieldset><legend>${bn(i+1)}. ${t}</legend><div class="g">`+fs.map(([k,l,ty,o,c])=>{
+  if(ty==='rows')return `<div style="grid-column:1/-1"><b>${l}</b><div id="r_${k}"></div><button type="button" data-add="${k}">+ নতুন সারি</button></div>`;
+  const x=v[k]||'';
+  const h=ty==='r'?radios(k,o,x):ty==='s'?`<select name="${k}" aria-label="${l}">${opts(o,x)}</select>`:ty==='a'?`<textarea name="${k}" aria-label="${l}" rows="2">${esc(x)}</textarea>`:`<input name="${k}" aria-label="${l}" type="${ty||'text'}" ${ty==='number'?'min="0"':''} value="${esc(x)}">`;
+  return `<div class="f" ${c?`data-if="${c}"`:''}><span>${l}</span>${h}</div>`}).join('')+'</div></fieldset>').join('')+'<div class="bar"><button class="p">সংরক্ষণ করুন</button><button type="button" id="cancel">বাতিল</button></div>';
+ S.forEach(([,fs])=>fs.forEach(([k,,ty,cols])=>{if(ty!=='rows')return;const saved=v[k]||[];(saved.length?saved:[[]]).forEach(x=>addRow(k,cols,x));$('form').querySelector(`[data-add=${k}]`).onclick=()=>{addRow(k,cols);dirty=true}}));
+ $('cancel').onclick=home;cond();dirty=false;show('form')}
+function cond(){document.querySelectorAll('[data-if]').forEach(e=>{const[k,val]=e.dataset.if.split(',');e.classList.toggle('hide',$('form').elements[k].value!==val)})}
+$('form').addEventListener('input',()=>{dirty=true;cond()});
+$('form').addEventListener('click',e=>{const b=e.target,g=b.parentElement;if(!g.dataset.r)return;
+ const was=b.classList.contains('on');[...g.children].forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed',false)});
+ if(!was){b.classList.add('on');b.setAttribute('aria-pressed',true)}g.nextElementSibling.value=was?'':b.textContent;dirty=true;cond()});
+$('form').onsubmit=e=>{e.preventDefault();const f=$('form'),v={};f.rowCols={};S.forEach(([,a])=>a.forEach(x=>{if(x[2]==='rows')f.rowCols[x[0]]=x[3]}));
+ S.forEach(([,fs])=>fs.forEach(([k,,ty,,c])=>{
+  if(ty==='rows'){const cols=f.rowCols[k];v[k]=[...$('r_'+k).children].map(d=>[...d.querySelectorAll('input,select')].map(i=>i.value.trim())).filter(a=>a.some((x,i)=>x&&!cols[i][1]?.includes('|'))||a.filter(Boolean).length>1)}
+  else v[k]=c&&v[c[0]]!==c[1]?'':f.elements[k].value.trim()}));
+ if(!v.name){alert('কন্ট্রাক্টরের নাম লিখুন।');f.elements.name.focus();return}
+ const rec={id:editId||Date.now().toString(36),v};
+ if(store(editId?data.map(r=>r.id===editId?rec:r):[rec,...data])){dirty=false;view(rec.id)}};
+function view(id){const r=data.find(x=>x.id===id);if(!r)return home();
+ const body=S.map(([t,fs])=>{const kv=fs.filter(f=>f[2]!=='rows'&&r.v[f[0]]).map(([k,l])=>`<div><b>${l.replace(' *','').replace(/^(.*) আছে কি\?$/,(m,n)=>k.startsWith('eq')?n:m)}</b>${esc(r.v[k])}</div>`).join('');
+  let h=kv?`<div class="kg">${kv}</div>`:'';
+  fs.filter(f=>f[2]==='rows').forEach(([k,l,,cols])=>{const rows=r.v[k]||[];if(rows.length)h+=`<table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${rows.map(a=>'<tr>'+a.slice(0,cols.length).map(x=>`<td>${esc(x)}</td>`).join('')+'</tr>').join('')}</table>`});
+  return h&&`<div class="sec"><h3>${t}</h3>${h}</div>`}).join('');
+ $('report').innerHTML=`<div class="bar noprint"><button class="p" id="pdf">PDF ডাউনলোড</button><button id="prt">প্রিন্ট করুন</button><button id="ed">সম্পাদনা</button></div><h2>কন্ট্রাক্টর ইন্টারভিউ রিপোর্ট</h2><div class="cols">${body}</div>`;
+ show('report');
+ const print=()=>{document.title='ইন্টারভিউ - '+r.v.name;(document.fonts?.ready||Promise.resolve()).then(()=>window.print())};
+ $('prt').onclick=print;$('pdf').onclick=()=>savePdf(r.v.name);$('ed').onclick=()=>openForm(r)}
+async function savePdf(name){const e=$('report'),b=$('pdf');
+ if(!window.html2canvas||!window.jspdf){alert('PDF বানাতে একবার ইন্টারনেট চালু করে পেজটি রিফ্রেশ করুন।');return}
+ b.disabled=true;b.textContent='PDF তৈরি হচ্ছে...';
+ try{await document.fonts.ready;e.classList.add('fit');
+  const c=await html2canvas(e,{scale:2,backgroundColor:'#fff',windowWidth:900});
+  const d=new jspdf.jsPDF('p','mm','a4'),k=Math.min(186/c.width,273/c.height),w=c.width*k;
+  d.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(210-w)/2,12,w,c.height*k);
+  d.save('ইন্টারভিউ-'+name.replace(/[\\/:*?"<>|]/g,'')+'.pdf')
+ }catch(x){alert('PDF বানানো যায়নি। পেজটি Chrome ব্রাউজারে খুলে আবার চেষ্টা করুন।')}
+ e.classList.remove('fit');b.disabled=false;b.textContent='PDF ডাউনলোড'}
+function list(){const q=$('q').value.trim().toLowerCase();
+ $('stats').innerHTML=[['মোট কন্ট্রাক্টর',data.length],...['নির্বাচিত','অপেক্ষমাণ','বাতিল'].map(s=>[s,data.filter(r=>r.v.dec===s).length])].map(([l,n])=>`<div><b>${bn(n)}</b>${l}</div>`).join('');
+ const m=data.filter(r=>['name','phone','caddr'].some(k=>(r.v[k]||'').toLowerCase().includes(q)));
+ $('list').innerHTML=m.map(r=>`<div class="item" data-id="${esc(r.id)}"><b>${esc(r.v.name)}</b><div>${['phone','caddr','dec'].map(k=>esc(r.v[k])).filter(Boolean).join(', ')}</div><div class="o"><button data-a="view">দেখুন</button><button data-a="edit">সম্পাদনা</button><button data-a="del" class="d">মুছুন</button></div></div>`).join('')||`<p>${data.length?'কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।':'এখনো কোনো রেকর্ড নেই। "+ নতুন ইন্টারভিউ" চেপে শুরু করুন।'}</p>`}
+function home(){if(!leave())return;dirty=false;list();show('home')}
+$('list').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const id=e.target.closest('.item').dataset.id,r=data.find(x=>x.id===id);
+ if(a==='view')view(id);else if(a==='edit')openForm(r);else if(confirm(`"${r.v.name}" এর রেকর্ড মুছে ফেলবেন?`)&&store(data.filter(x=>x.id!==id)))list()};
+$('q').oninput=list;$('bHome').onclick=home;$('bNew').onclick=()=>{if(leave())openForm()};
+$('bExp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='contractor-backup.json';a.click()};
+$('bImp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());if(!Array.isArray(n)||!n.every(r=>r&&r.id&&r.v))throw 0;
+ const m=new Map([...data,...n].map(r=>[r.id,r]));if(store([...m.values()])){list();alert('ব্যাকআপ যোগ হয়েছে।')}}catch(x){alert('ফাইলটি সঠিক ব্যাকআপ নয়।')}e.target.value=''};
+// রিপোর্ট এক পেজে আঁটানো
+onbeforeprint=()=>{const e=$('report');if(e.classList.contains('hide'))return;e.style.zoom=e.style.width='';e.classList.add('fit');let z=1;while(z>.5&&e.scrollHeight*z>1000){z-=.02;e.style.width=186/z+'mm'}e.style.zoom=z};
+onafterprint=()=>{$('report').classList.remove('fit');$('report').style.zoom=$('report').style.width=''};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+list();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
